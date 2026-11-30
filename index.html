@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hojas — guía sencilla de plantas de interior</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EDF3EF; --ink:#12344D; --muted:#4D6A7C; --card:#FFFFFF; --line:#C5D6D3; --leaf:#2F8F5B; --leaf-soft:#CFE6D6;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#0E2A3F;--ink:#E8F1F3;--muted:#9DB6C2;--card:#14364F;--line:#25506B;--leaf:#7FD1A0;--leaf-soft:#1D4A45}
+}
+:root[data-theme="dark"]{--bg:#0E2A3F;--ink:#E8F1F3;--muted:#9DB6C2;--card:#14364F;--line:#25506B;--leaf:#7FD1A0;--leaf-soft:#1D4A45}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Serif 4",Georgia,serif;font-size:1.05rem;line-height:1.65}
+.wrap{max-width:960px;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;line-height:1.05;margin:0}
+header.hero{padding:4rem 0 2.5rem;display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center}
+h1{font-size:clamp(3rem,10vw,6.5rem);font-weight:800;letter-spacing:-.03em}
+.hero p{max-width:34ch;color:var(--muted);font-size:1.15rem;margin:1.2rem 0 0}
+.hero svg{width:100%;height:auto;max-height:340px}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:1rem 0 1.5rem}
+.filters span{color:var(--muted);margin-right:.25rem}
+button.f{font:inherit;font-size:.95rem;border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:.35rem .95rem;border-radius:999px;cursor:pointer}
+button.f[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+button.f:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.1rem;padding:0;list-style:none;margin:0 0 3rem}
+.plant{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.plant .art{background:var(--leaf-soft);height:130px;display:grid;place-items:center}
+.plant .art svg{height:100px;width:auto}
+.plant .body{padding:1rem 1.15rem 1.2rem}
+.plant h3{font-size:1.45rem;font-weight:700}
+.plant em{color:var(--muted);font-size:.95rem}
+.plant dl{margin:.8rem 0 0;display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;font-size:.97rem}
+.plant dt{color:var(--muted)}
+.plant dd{margin:0}
+.tip{border-top:1.5px solid var(--ink);padding:2rem 0 4rem;display:grid;grid-template-columns:1fr 2fr;gap:1.5rem}
+.tip h2{font-size:2rem;font-weight:700}
+.tip ul{margin:0;padding-left:1.1rem}
+.tip li{margin-bottom:.5rem}
+footer{border-top:1px solid var(--line);padding:1.5rem 0 2.5rem;color:var(--muted);font-size:.9rem}
+@media (max-width:700px){header.hero,.tip{grid-template-columns:1fr}.hero svg{max-height:220px}}
+@media (prefers-reduced-motion:no-preference){.leafy{animation:sway 6s ease-in-out infinite;transform-origin:50% 100%}}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <h1>Hojas</h1>
+      <p>Una guía sencilla para elegir plantas de interior y saber cuánto sol y agua necesita cada una.</p>
+    </div>
+    <svg class="leafy" viewBox="0 0 200 260" role="img" aria-label="Dibujo de una planta con hojas y maceta">
+      <g fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M100 200 C100 150 100 110 100 60"/>
+        <path d="M100 60 C60 50 40 20 45 5 C80 8 100 30 100 60Z" fill="var(--leaf)" fill-opacity=".85"/>
+        <path d="M100 100 C140 95 165 70 160 45 C125 48 102 70 100 100Z" fill="var(--leaf)" fill-opacity=".85"/>
+        <path d="M100 140 C60 140 35 115 40 90 C75 92 98 112 100 140Z" fill="var(--leaf)" fill-opacity=".85"/>
+        <path d="M100 170 C135 168 155 150 152 130 C122 132 102 148 100 170Z" fill="var(--leaf)" fill-opacity=".85"/>
+        <path d="M60 200 H140 L130 250 H70Z" fill="var(--card)"/>
+        <path d="M55 200 H145"/>
+      </g>
+    </svg>
+  </header>
+
+  <main>
+    <div class="filters" role="group" aria-label="Filtrar por luz">
+      <span>Luz:</span>
+      <button class="f" aria-pressed="true" data-f="todas">Todas</button>
+      <button class="f" aria-pressed="false" data-f="poca">Poca</button>
+      <button class="f" aria-pressed="false" data-f="media">Media</button>
+      <button class="f" aria-pressed="false" data-f="mucha">Mucha</button>
+    </div>
+    <ul class="grid" id="grid"></ul>
+
+    <section class="tip">
+      <h2>Tres reglas para empezar</h2>
+      <ul>
+        <li>Mete el dedo en la tierra: si está seca a dos centímetros, riega. Si está húmeda, espera.</li>
+        <li>La maceta debe tener agujeros de drenaje. El exceso de agua pudre las raíces antes que la sequía.</li>
+        <li>Cambia la planta de sitio poco a poco. Si pierde hojas de golpe, suele ser por un cambio brusco de luz o temperatura.</li>
+      </ul>
+    </section>
+  </main>
+  <footer>Hojas · Hecha con HTML y CSS, lista para Cloudflare Pages.</footer>
+</div>
+
+<script>
+const plantas=[
+ {n:"Sansevieria",c:"Lengua de suegra",luz:"poca",riego:"Cada 2–3 semanas",dif:"Muy fácil",col:"#2F8F5B",f:"spike"},
+ {n:"Pothos",c:"Epipremnum aureum",luz:"poca",riego:"Cada semana",dif:"Muy fácil",col:"#5DB07A",f:"heart"},
+ {n:"Monstera",c:"Costilla de Adán",luz:"media",riego:"Cada 7–10 días",dif:"Fácil",col:"#2F8F5B",f:"round"},
+ {n:"Zamioculca",c:"Zamioculcas zamiifolia",luz:"media",riego:"Cada 2–3 semanas",dif:"Muy fácil",col:"#3E9B6A",f:"oval"},
+ {n:"Aloe vera",c:"Sábila",luz:"mucha",riego:"Cada 2 semanas",dif:"Fácil",col:"#6FBF8A",f:"spike"},
+ {n:"Ficus lyrata",c:"Higuera de hoja de violín",luz:"mucha",riego:"Cada semana",dif:"Media",col:"#2F8F5B",f:"round"}
+];
+const shapes={
+ spike:'<path d="M50 95 C40 60 42 30 50 8 C58 30 60 60 50 95Z M30 95 C25 70 28 50 34 35 C40 55 42 75 38 95Z M70 95 C75 70 72 50 66 35 C60 55 58 75 62 95Z"/>',
+ heart:'<path d="M50 90 C20 70 10 40 30 28 C42 22 50 32 50 38 C50 32 58 22 70 28 C90 40 80 70 50 90Z"/>',
+ round:'<path d="M50 92 C15 85 8 45 28 22 C40 30 46 26 50 10 C54 26 60 30 72 22 C92 45 85 85 50 92Z"/>',
+ oval:'<path d="M50 95 C25 75 25 30 50 8 C75 30 75 75 50 95Z"/>'
+};
+const grid=document.getElementById("grid");
+function pintar(f){
+  grid.innerHTML="";
+  plantas.filter(p=>f==="todas"||p.luz===f).forEach(p=>{
+    const li=document.createElement("li");
+    li.className="plant";
+    li.innerHTML=`<div class="art"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="${p.col}" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round">${shapes[p.f]}</g></svg></div>
+    <div class="body"><h3>${p.n}</h3><em>${p.c}</em>
+    <dl><dt>Luz</dt><dd>${p.luz.charAt(0).toUpperCase()+p.luz.slice(1)}</dd><dt>Riego</dt><dd>${p.riego}</dd><dt>Cuidado</dt><dd>${p.dif}</dd></dl></div>`;
+    grid.appendChild(li);
+  });
+}
+document.querySelectorAll("button.f").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("button.f").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  pintar(b.dataset.f);
+}));
+pintar("todas");
+</script>
+</body>
+</html>
